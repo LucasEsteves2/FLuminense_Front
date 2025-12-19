@@ -1,0 +1,119 @@
+.navbar {
+  /* Three-band header: grená top, very thin white divider, green main band */
+  background: linear-gradient(180deg,
+    var(--flu-grana) 0% 49%,
+    var(--flu-branco) 49% 51%,
+    var(--flu-verde) 51% 100%
+  );
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.navbar-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0.5rem 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 72px;
+}
+
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-decoration: none;
+  transition: var(--transition);
+  /* ensure brand text sits visually centered in the green band */
+  padding-left: 4px;
+  /* position to the very left */
+  margin-left: 0;
+}
+
+.navbar-brand:hover {
+  opacity: 0.98;
+}
+
+.escudo-navbar {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  background: var(--flu-branco);
+  border-radius: 50%;
+  padding: 6px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.20);
+  /* lift the escudo to sit centered on the thin white band */
+  margin-top: -16px; /* moved up a bit more */
+  flex-shrink: 0;
+  z-index: 2;
+}
+
+.brand-text {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--flu-branco);
+  letter-spacing: -0.3px;
+  /* subtle shadow to ensure visibility over colored bands */
+  text-shadow: 0 2px 6px rgba(0,0,0,0.18);
+  /* lift the brand text slightly above the divider */
+  margin-top: -14px; /* moved up a bit more */
+  z-index: 2;
+}
+
+.navbar-actions {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+/* navbar button: grená gradient primary variant */
+.btn-nav {
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: var(--transition);
+  color: var(--flu-branco);
+  border: 1px solid transparent;
+  background: transparent;
+}
+
+.btn-nav-primary {
+  /* subtle diagonal gradient using grená tones */
+  background: linear-gradient(135deg, var(--flu-grana) 0%, var(--flu-grana-light) 100%);
+  color: var(--flu-branco);
+  border-color: rgba(255,255,255,0.06);
+  box-shadow: 0 4px 14px rgba(139,21,56,0.12);
+}
+
+.btn-nav-primary:hover {
+  background: linear-gradient(135deg, var(--flu-grana-light) 0%, var(--flu-grana) 100%);
+}
+
+@media (max-width: 768px) {
+  .navbar-container {
+    padding: 0.5rem 1rem;
+    height: 64px;
+  }
+
+  .brand-text {
+    font-size: 1rem;
+    margin-top: -12px; /* responsive adjustment */
+  }
+
+  .escudo-navbar {
+    width: 40px;
+    height: 40px;
+    padding: 5px;
+    margin-top: -12px; /* responsive adjustment */
+  }
+
+  .btn-nav {
+    padding: 0.45rem 0.85rem;
+    font-size: 0.8125rem;
+  }
+}

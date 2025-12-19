@@ -1,0 +1,81 @@
+<div class="resultados-container field-texture">
+  <div *ngIf="loading" class="loading">
+    <div class="spinner"></div>
+    <p>⚽ Carregando resultados...</p>
+  </div>
+
+  <div *ngIf="error" class="error-card card">
+    <div class="error-icon">❌</div>
+    <h1>{{ error }}</h1>
+    <a routerLink="/admin" class="btn btn-primary">← Voltar ao Dashboard</a>
+  </div>
+
+  <div *ngIf="!loading && !error && resultados">
+    <!-- Header Estilo Placar de Estádio -->
+    <div class="placar-header">
+      <div class="placar-content">
+        <img src="Fluminense_FC_escudo.png" alt="Fluminense FC" class="escudo-pequeno">
+        <div class="placar-info">
+          <h1>🏆 {{ resultados.titulo }}</h1>
+          <div class="placar-stats">
+            <span class="stat-item">
+              <strong>{{ resultados.totalRespostas }}</strong> Votos
+            </span>
+            <span class="stat-divider">•</span>
+            <span class="stat-item">
+              <strong>{{ resultados.perguntas?.length || 0 }}</strong> Perguntas
+            </span>
+          </div>
+        </div>
+      </div>
+      <a routerLink="/admin" class="btn btn-secondary">← Voltar</a>
+    </div>
+
+    <!-- Cards de Perguntas Estilo Placar -->
+    <div class="perguntas-grid">
+      <div *ngFor="let pergunta of resultados.perguntas" class="pergunta-card card">
+        <div class="pergunta-header">
+          <h2>❓ {{ pergunta.texto }}</h2>
+          <span class="badge badge-success">{{ getTotalVotosPergunta(pergunta) }} votos</span>
+        </div>
+
+        <!-- Opções Estilo Placar Digital -->
+        <div class="opcoes-placar">
+          <div *ngFor="let opcao of pergunta.opcoes; let i = index" 
+               class="opcao-placar" 
+               [class.vencedor]="isVencedor(opcao, pergunta.opcoes)"
+               [class.destaque]="i === 0">
+            
+            <div class="opcao-posicao">
+              <span class="posicao-numero">{{ i + 1 }}º</span>
+            </div>
+
+            <div class="opcao-info">
+              <div class="opcao-nome-container">
+                <span class="opcao-nome">{{ opcao.texto }}</span>
+                <span *ngIf="isVencedor(opcao, pergunta.opcoes)" class="icone-vencedor">🏆</span>
+              </div>
+              
+              <div class="barra-progresso">
+                <div class="barra-fill" [style.width.%]="opcao.percentual"></div>
+              </div>
+
+              <div class="opcao-stats">
+                <span class="votos-count">📊 {{ opcao.quantidade }} votos</span>
+                <span class="percentual-value">{{ opcao.percentual.toFixed(1) }}%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Estado Vazio -->
+    <div *ngIf="resultados.totalRespostas === 0" class="empty-state card">
+      <div class="empty-icon">📊</div>
+      <h2>Aguardando Votos</h2>
+      <p>Os resultados aparecerão aqui quando houver votos registrados.</p>
+      <a routerLink="/admin" class="btn btn-primary">Voltar ao Dashboard</a>
+    </div>
+  </div>
+</div>

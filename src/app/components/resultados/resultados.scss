@@ -1,0 +1,349 @@
+.resultados-container {
+  min-height: 100vh;
+  padding: 1.5rem;
+  background: var(--gradient-tricolor-vertical);
+}
+
+/* Placar Header */
+.placar-header {
+  background: var(--gradient-grana);
+  border-radius: 12px;
+  padding: 1.75rem 1.5rem;
+  margin-bottom: 2rem;
+  box-shadow: var(--shadow-grana);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  position: relative;
+}
+
+.placar-header::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--flu-verde);
+}
+
+.placar-content {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  position: relative;
+  z-index: 1;
+}
+
+.escudo-pequeno {
+  width: 50px;
+  height: 50px;
+  object-fit: contain;
+  background: white;
+  border-radius: 50%;
+  padding: 6px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.placar-info h1 {
+  color: white;
+  font-size: 1.5rem;
+  margin-bottom: 0.375rem;
+  font-weight: 700;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.placar-stats {
+  display: flex;
+  gap: 1.25rem;
+  align-items: center;
+}
+
+.stat-item {
+  color: white;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.stat-item strong {
+  font-size: 1.125rem;
+  font-weight: 900;
+}
+
+.stat-divider {
+  color: white;
+  opacity: 0.7;
+  font-size: 1.25rem;
+}
+
+/* Grid de Perguntas */
+.perguntas-grid {
+  display: grid;
+  gap: 1.75rem;
+}
+
+.pergunta-card {
+  padding: 1.75rem;
+  background: white;
+  animation: fadeIn 0.6s ease-out;
+  position: relative;
+}
+
+.pergunta-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--flu-grana) 0%, var(--flu-verde) 100%);
+  border-radius: 12px 12px 0 0;
+}
+
+.pergunta-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.875rem;
+  border-bottom: 2px solid var(--border-grana);
+}
+
+.pergunta-header h2 {
+  font-size: 1.25rem;
+  color: var(--flu-grana);
+  font-weight: 700;
+}
+
+/* Opções */
+.opcoes-placar {
+  display: grid;
+  gap: 1rem;
+}
+
+.opcao-placar {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  padding: 1rem;
+  background: var(--bg-subtle);
+  border-radius: 12px;
+  border: 2px solid transparent;
+  transition: var(--transition);
+  position: relative;
+}
+
+.opcao-placar::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--flu-verde);
+  border-radius: 12px 0 0 12px;
+}
+
+.opcao-placar.vencedor {
+  background: linear-gradient(135deg, #fff8e1 0%, #ffecb3 100%);
+  border-color: #f39c12;
+  box-shadow: 0 4px 12px rgba(243, 156, 18, 0.2);
+}
+
+.opcao-placar.vencedor::before {
+  width: 4px;
+  background: linear-gradient(180deg, #f39c12 0%, #e67e22 100%);
+}
+
+.opcao-placar:hover {
+  transform: translateX(6px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--flu-grana);
+}
+
+.opcao-posicao {
+  flex-shrink: 0;
+}
+
+.posicao-numero {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  background: var(--gradient-verde);
+  color: white;
+  border-radius: 50%;
+  font-size: 1.25rem;
+  font-weight: 900;
+  box-shadow: var(--shadow-verde);
+}
+
+.opcao-placar.vencedor .posicao-numero {
+  background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%);
+}
+
+.opcao-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.opcao-nome-container {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  margin-bottom: 0.625rem;
+}
+
+.opcao-nome {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-dark);
+}
+
+.icone-vencedor {
+  font-size: 1.25rem;
+}
+
+/* Barra de Progresso */
+.barra-progresso {
+  height: 28px;
+  background: rgba(0, 0, 0, 0.08);
+  border-radius: 8px;
+  overflow: hidden;
+  margin-bottom: 0.5rem;
+  position: relative;
+}
+
+.barra-fill {
+  height: 100%;
+  background: var(--gradient-verde);
+  border-radius: 8px;
+  transition: width 1s ease-out;
+}
+
+.opcao-placar.vencedor .barra-fill {
+  background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%);
+}
+
+.opcao-stats {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.votos-count {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-medium);
+}
+
+.percentual-value {
+  font-size: 1.25rem;
+  font-weight: 900;
+  color: var(--flu-verde);
+}
+
+.opcao-placar.vencedor .percentual-value {
+  color: #e67e22;
+}
+
+/* Empty State */
+.empty-state {
+  text-align: center;
+  padding: 3rem 2rem;
+  animation: fadeIn 0.8s ease-out;
+}
+
+.empty-icon {
+  font-size: 3.5rem;
+  margin-bottom: 1.25rem;
+  opacity: 0.6;
+}
+
+.empty-state h2 {
+  font-size: 1.375rem;
+  margin-bottom: 0.625rem;
+  color: var(--flu-grana);
+}
+
+.empty-state p {
+  font-size: 0.9375rem;
+  color: var(--text-medium);
+  margin-bottom: 1.25rem;
+}
+
+/* Error Card */
+.error-card {
+  text-align: center;
+  padding: 3rem 2rem;
+  background: white;
+}
+
+.error-icon {
+  font-size: 3.5rem;
+  margin-bottom: 1.25rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .resultados-container {
+    padding: 1rem;
+  }
+
+  .placar-header {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1.25rem;
+  }
+
+  .placar-content {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .placar-info h1 {
+    font-size: 1.25rem;
+  }
+
+  .placar-stats {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.375rem;
+  }
+
+  .stat-divider {
+    display: none;
+  }
+
+  .pergunta-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.625rem;
+  }
+
+  .pergunta-header h2 {
+    font-size: 1.125rem;
+  }
+
+  .opcao-placar {
+    flex-direction: column;
+    gap: 0.875rem;
+  }
+
+  .posicao-numero {
+    width: 36px;
+    height: 36px;
+    font-size: 1.125rem;
+  }
+
+  .opcao-nome {
+    font-size: 0.9375rem;
+  }
+
+  .percentual-value {
+    font-size: 1.125rem;
+  }
+}

@@ -1,0 +1,55 @@
+<div class="votar-publico-container">
+  <div class="header">
+    <div class="logo-tricolor">
+      <div class="stripe grana"></div>
+      <div class="stripe branco"></div>
+      <div class="stripe verde"></div>
+    </div>
+    <h1>Votações Disponíveis</h1>
+    <p>Escolha uma votação para participar</p>
+  </div>
+
+  @if (loading) {
+    <div class="loading">
+      <div class="spinner"></div>
+      <p>Carregando votações...</p>
+    </div>
+  } @else if (error) {
+    <div class="alert alert-error">{{ error }}</div>
+  } @else if (questionarios.length === 0) {
+    <div class="empty-state">
+      <div class="empty-icon">🗳️</div>
+      <h2>Nenhuma votação ativa no momento</h2>
+      <p>Volte mais tarde para participar das votações do Fluminense!</p>
+      <a routerLink="/" class="btn btn-primary">Voltar para Início</a>
+    </div>
+  } @else {
+    <div class="questionarios-grid">
+      @for (q of questionarios; track q.id) {
+        <div class="questionario-card">
+          <div class="card-header">
+            <h3>{{ q.titulo }}</h3>
+            <span class="badge badge-success">Ativo</span>
+          </div>
+          
+          <p class="card-description">{{ q.descricao }}</p>
+          
+          <div class="card-info">
+            <div class="info-item">
+              <span class="label">Perguntas:</span>
+              <span class="value">{{ q.perguntas?.length || 0 }}</span>
+            </div>
+            <div class="info-item">
+              <span class="label">Encerra em:</span>
+              <span class="value">{{ q.dataFim | date:'dd/MM/yyyy' }}</span>
+            </div>
+          </div>
+
+          <a [routerLink]="['/votar', q.id]" class="btn btn-primary btn-block">
+            Votar Agora
+          </a>
+        </div>
+      }
+    </div>
+  }
+</div>
